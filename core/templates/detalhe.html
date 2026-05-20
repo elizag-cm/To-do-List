@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da tarefa</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'core/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'core/detalhe.css' %}" />
+</head>
+<body class="pagina-detalhe">
+    <main class="card-detalhe">
+        <h1>Detalhes da Tarefa</h1>
+
+        <div class="detalhe-info">
+            <div class="detalhe-linha">
+                <span class="detalhe-rotulo">Título</span>
+                <span class="detalhe-valor">{{ tarefa.titulo }}</span>
+            </div>
+
+            <div class="detalhe-linha">
+                <span class="detalhe-rotulo">Status</span>
+                {% if tarefa.concluido %}
+                    <span class="detalhe-valor detalhe-valor--status-concluida">Concluída</span>
+                {% else %}
+                    <span class="detalhe-valor detalhe-valor--status-pendente">Pendente</span>
+                {% endif %}
+            </div>
+
+            <div class="detalhe-linha">
+                <span class="detalhe-rotulo">Criada em</span>
+                <span class="detalhe-valor">{{ tarefa.criado_em }}</span>
+            </div>
+        </div>
+
+        <a href="{% url 'core:lista_tarefas' %}" class="btn-voltar">Voltar</a>
+    </main>
+</body>
+</html>

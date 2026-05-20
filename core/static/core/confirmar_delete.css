@@ -1,0 +1,70 @@
+.pagina-confirmar-delete {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.card-confirmar-delete {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-confirmar-delete h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.card-confirmar-delete .btn-cancelar {
+  margin-top: 0;
+}
+
+.card-confirmar-delete form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.confirmar-msg {
+  margin: 0;
+  color: #444;
+  line-height: 1.4;
+}
+
+.confirmar-titulo {
+  margin: 0;
+  padding: 12px;
+  background: #f5f7fb;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  word-break: break-word;
+}
+
+.btn-confirmar-excluir {
+  display: block;
+  width: 100%;
+  margin-top: 0;
+  padding: 10px 16px;
+  background-color: #0a89e3;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn-confirmar-excluir:hover {
+  opacity: 0.85;
+}

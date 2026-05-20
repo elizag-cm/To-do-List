@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar tarefa</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'core/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'core/editar.css' %}" />
+</head>
+<body class="pagina-editar">
+    <main class="card-editar">
+        <h1>Editar tarefa</h1>
+
+        <form method="POST" class="form-editar">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-salvar">Salvar</button>
+        </form>
+
+        <a href="{% url 'core:lista_tarefas' %}" class="btn-cancelar">Cancelar</a>
+    </main>
+</body>
+</html>

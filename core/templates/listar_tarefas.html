@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lista de Tarefas</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'core/style.css' %}" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Minhas Tarefas</h1>
+
+      <nav class="filtros">
+        <a href="?status=todas&sort={{ sort }}">
+          Todas ({{ pendentes_count|add:concluidas_count }})
+        </a>
+        <a href="?status=pendentes&sort={{ sort }}">
+          Pendentes ({{ pendentes_count }})
+        </a>
+        <a href="?status=concluidas&sort={{ sort }}">
+          Concluídas ({{ concluidas_count }})
+        </a>
+      </nav>
+
+      <div class="ordenacao">
+        <span class="ordenacao-label">Ordenar:</span>
+        <div class="ordenacao-botoes">
+          <a href="?status={{ status }}&sort=recentes">Mais recentes</a>
+          <a href="?status={{ status }}&sort=titulo_asc">Titulo A-Z</a>
+          <a href="?status={{ status }}&sort=titulo_desc">Titulo Z-A</a>
+        </div>
+      </div>
+
+      <div class="bloco-adicionar">
+        <form method="POST" action="{% url 'core:criar_tarefa' %}" class="form-adicionar">
+          {% csrf_token %}
+          <input
+            type="text"
+            name="titulo"
+            id="inputTarefa"
+            placeholder="Digite uma tarefa"
+            required
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-adicionar">Adicionar</button>
+        </form>
+      </div>
+
+      <ul class="lista-tarefas">
+        {% for tarefa in tarefas %}
+          <li class="tarefa-item">
+            <form method="post" action="{% url 'core:alternar_tarefa' tarefa.pk %}" class="form-tarefa">
+              {% csrf_token %}
+              <input type="hidden" name="status" value="{{ status }}" />
+              <input type="hidden" name="sort" value="{{ sort }}" />
+              <input type="hidden" name="page" value="{{ page_obj.number }}" />
+
+              <input
+                type="checkbox"
+                name="concluido"
+                onchange="this.form.submit()"
+                {% if tarefa.concluido %}checked{% endif %}
+              />
+
+              <span class="{% if tarefa.concluido %}concluida{% endif %}">
+                {{ tarefa.titulo }}
+              </span>
+            </form>
+
+            <div class="tarefa-acoes">
+              <a class="btn-acao" href="{% url 'core:detalhe_tarefa' tarefa.pk %}">
+                Ver detalhes
+              </a>
+              <a class="btn-acao" href="{% url 'core:editar_tarefa' tarefa.pk %}">
+                Editar
+              </a>
+              <a class="btn-acao" href="{% url 'core:deletar_tarefa' tarefa.pk %}">
+                Deletar
+              </a>
+            </div>
+          </li>
+        {% empty %}
+          <li class="vazio">Nenhuma tarefa encontrada.</li>
+        {% endfor %}
+      </ul>
+
+      <div class="paginacao">
+        {% if page_obj.has_previous %}
+          <a href="?status={{ status }}&sort={{ sort }}&page={{ page_obj.previous_page_number }}">Anterior</a>
+        {% endif %}
+
+        <span>Pagina {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+          <a href="?status={{ status }}&sort={{ sort }}&page={{ page_obj.next_page_number }}">Proxima</a>
+        {% endif %}
+      </div>
+
+      <div class="barra-apagar-tudo">
+        <form method="POST" action="{% url 'core:deletar_todas' %}" class="form-apagar-tudo">
+          {% csrf_token %}
+          <button type="submit" class="btn-apagar-tudo" onclick="return confirm('Tem certeza que deseja apagar TODAS as tarefas?')">
+            Apagar tudo
+          </button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>
+

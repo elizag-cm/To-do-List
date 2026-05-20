@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar exclusão</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'core/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'core/confirmar_delete.css' %}" />
+</head>
+<body class="pagina-confirmar-delete">
+    <main class="card-confirmar-delete">
+        <h1>Confirmar exclusão</h1>
+
+        <p class="confirmar-msg">Tem certeza que deseja excluir esta tarefa?</p>
+
+        <p class="confirmar-titulo">{{ object.titulo }}</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn-confirmar-excluir">Sim, excluir!</button>
+        </form>
+
+        <a href="{% url 'core:lista_tarefas' %}" class="btn-cancelar">Cancelar</a>
+    </main>
+</body>
+</html>

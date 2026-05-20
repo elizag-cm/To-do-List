@@ -1,0 +1,84 @@
+.pagina-detalhe {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.card-detalhe {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-detalhe h1 {
+  margin: 0;
+}
+
+.detalhe-info {
+  margin: 0;
+}
+
+.detalhe-linha {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.detalhe-linha:last-of-type {
+  border-bottom: none;
+}
+
+.detalhe-rotulo {
+  display: block;
+  font-weight: bold;
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.detalhe-valor {
+  display: block;
+  font-size: 1rem;
+  color: #111;
+  word-break: break-word;
+}
+
+.detalhe-valor--status-concluida {
+  color: #17a34a;
+  font-weight: bold;
+}
+
+.detalhe-valor--status-pendente {
+  color: #0a89e3;
+  font-weight: bold;
+}
+
+.btn-voltar {
+  display: block;
+  width: 100%;
+  margin-top: 0;
+  padding: 10px 16px;
+  background-color: #0a89e3;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1rem;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.btn-voltar:hover {
+  opacity: 0.85;
+}
